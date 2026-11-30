@@ -1,22 +1,22 @@
 [
   {
     "folder": "Branding", "ru": "Брендинг", "en": "Branding",
-    "pin": ["LogoEververseToday.png", "TheFinalsLogo+Twitch pack.png", "SPB music.jpg", "oformKOTOEZHs.jpg", "ORVlogo1.jpg"]
+    "pin": ["LogoEververseToday.jpg"]
   },
   {
     "folder": "3D", "ru": "3D", "en": "3D",
-    "pin": ["HydrantLow1Present.jpg", "huntDillars.png", "NuPlant2.png", "VRDAnimatedSystem.mp4"]
+    "pin": ["HodKonem3DCoin.png"]
   },
   {
     "folder": "Social", "ru": "Соцсети", "en": "Social",
-    "pin": ["ChessHKpost7", "floppa13.jpg", "VRDbanner.jpg"]
+    "pin": ["ChessHKpost7.jpg"]
   },
   {
     "folder": "Packaging design", "ru": "Упаковка", "en": "Packaging",
-    "pin": ["AtAgDesign3", "AtAgCalendar2.png", "AtAgMonopoly.png", "AtAgCalendar1.png", "kbCosUniS2.png"]
+    "pin": ["AtAgDesign3.jpg"]
   },
   {
     "folder": "Thumbnails", "ru": "Превью", "en": "Thumbnails",
-    "pin": ["prevArc25tips.jpg", "prevArcMatriarch.jpg", "prevArcNew15tips.jpg", "prevArcRanked.jpg"]
+    "pin": ["prevMara1.jpg"]
   }
 ]
