@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="ru" class="intro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Александр Лысенко — графический дизайнер</title>
+<meta name="description" content="Портфолио графического дизайнера Александра Лысенко: брендинг, 3D, соцсети, упаковка, превью.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500&family=Fira+Sans+Extra+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#09090b; --panel:#141418; --line:#26262e;
+  --fg:#f2f2f5; --muted:#8b8b96; --accent:#ff2a3c;
+  --body:'Fira Sans',system-ui,sans-serif;
+  /* condensed poster face with Cyrillic, so RU and EN headlines match */
+  --display:'Fira Sans Extra Condensed','Arial Narrow',sans-serif;
+  --pad:clamp(16px,3vw,32px); --top:60px; --gap:16px;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+html { color-scheme:dark; scrollbar-color:#34343d var(--bg); }
+body { background:var(--bg); color:var(--fg); font:400 16px/1.55 var(--body);
+  -webkit-font-smoothing:antialiased; }
+/* backdrop: a designer's cutting mat. 40px cells, a heavier line every 80px with a register cross
+   where two heavy lines meet */
+:root { --mat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%23fff'%3E%3Cpath stroke-opacity='.035' d='M.5 0v160M40.5 0v160M120.5 0v160M0 .5h160M0 40.5h160M0 120.5h160'/%3E%3Cpath stroke-opacity='.07' d='M80.5 0v160M0 80.5h160'/%3E%3Cpath stroke-opacity='.3' d='M80.5 73v15M73 80.5h15'/%3E%3C/svg%3E") 50% 0 / 160px 160px; }
+/* home: the mat sits under the hero only and melts into plain black where the reels begin */
+.home { overflow-x:clip; }
+.hero { position:relative; }
+.hero::before { content:""; position:absolute; inset:0 calc(50% - 50vw); z-index:-1; pointer-events:none;
+  background:var(--mat); mask-image:linear-gradient(to bottom, #000 50%, transparent); }
+/* gallery: the mat stays put under the scrolling work, fading towards the screen edges */
+.gallery::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background:var(--mat);
+  mask-image:radial-gradient(ellipse 90% 80% at 50% 35%, #000 35%, transparent 100%); }
+a { color:inherit; text-decoration:none; }
+button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+[hidden] { display:none !important; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
+.wrap { max-width:1320px; margin:0 auto; padding-inline:var(--pad); }
+
+/* header */
+.top { position:fixed; inset:0 0 auto; z-index:50; height:var(--top); display:flex;
+  align-items:center; justify-content:space-between; gap:12px; padding-inline:var(--pad);
+  background:rgb(9 9 11 / .82); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.brand { font:800 22px/1 var(--display); text-transform:uppercase; letter-spacing:.02em; }
+.brand b { color:var(--accent); font-weight:inherit; }
+.actions { display:flex; align-items:center; gap:10px; }
+/* a shade darker than --accent so white text keeps 4.5:1 */
+.contacts-btn { background:#e0182b; color:#fff; font-weight:500; font-size:14px;
+  padding:8px 16px; border-radius:6px; transition:background .2s; }
+.contacts-btn:hover { background:#c8102a; }
+.lang { display:flex; border:1px solid var(--line); border-radius:6px; overflow:hidden; font-size:13px; }
+.lang button { padding:7px 10px; color:var(--muted); }
+.lang button:hover { color:var(--fg); }
+.lang button[aria-pressed="true"] { background:var(--fg); color:var(--bg); }
+
+/* home */
+.hero { min-height:100svh; display:flex; flex-direction:column; justify-content:center;
+  padding-top:calc(var(--top) + 48px); padding-bottom:40px; }
+/* capped by height too, so the category strip stays in the first screen */
+.name { font:800 clamp(56px,min(19vw,20vh),216px)/.86 var(--display); text-transform:uppercase;
+  letter-spacing:-.01em; margin-bottom:28px; }
+.name span { display:block; }
+.name .ln2 { color:var(--accent); }
+.skills { color:var(--muted); max-width:60ch; font-size:clamp(16px,1.5vw,19px); }
+.skills b { color:var(--fg); font-weight:500; }
+.cats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:var(--gap);
+  margin-top:clamp(32px,7vh,64px); }
+.cat { display:flex; flex-direction:column; gap:10px; }
+.cat-thumb { aspect-ratio:4/3; overflow:hidden; border-radius:8px; background:var(--panel);
+  border:1px solid var(--line); transition:border-color .2s; }
+.cat-thumb img, .cat-thumb video { width:100%; height:100%; object-fit:cover; display:block;
+  transition:transform .5s cubic-bezier(.2,.7,.2,1); }
+.cat:hover .cat-thumb { border-color:var(--accent); }
+.cat:hover .cat-thumb > * { transform:scale(1.04); }
+.cat-label { display:flex; align-items:baseline; gap:8px;
+  font:600 clamp(20px,1.8vw,26px)/1.1 var(--display); }
+.n { color:var(--muted); font:400 14px var(--body); font-variant-numeric:tabular-nums; }
+
+/* gallery */
+.gallery { padding-top:var(--top); padding-bottom:80px; }
+.gnav { position:sticky; top:var(--top); z-index:40; display:flex; align-items:baseline; gap:4px;
+  overflow-x:auto; scrollbar-width:none; padding:18px 0 14px; margin-bottom:20px;
+  background:rgb(9 9 11 / .82); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.back { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; color:var(--muted);
+  font-size:14px; padding:6px 14px 6px 0; }
+.back .ico { width:16px; height:16px; }
+/* drawn icons, one stroke weight */
+.ico { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round;
+  stroke-linejoin:round; flex:none; }
+.back:hover { color:var(--fg); }
+.gtabs { display:contents; }
+.gtab { white-space:nowrap; display:flex; align-items:baseline; gap:6px; padding:4px 12px 8px;
+  font:600 clamp(20px,2vw,28px)/1.1 var(--display); color:var(--muted); transition:color .2s; }
+.gtab:hover, .gtab[aria-current] { color:var(--fg); }
+.gtab[aria-current] { box-shadow:inset 0 -2px var(--accent); }
+
+/* masonry: columns are filled in JS so the first works read left to right */
+.grid { display:flex; gap:var(--gap); align-items:flex-start; }
+.grid > div { flex:1; min-width:0; display:flex; flex-direction:column; gap:var(--gap); }
+.card { position:relative; display:block; width:100%; border-radius:8px; overflow:hidden;
+  background:var(--panel); }
+.card::after { content:""; position:absolute; inset:0; border:1px solid var(--line);
+  border-radius:inherit; pointer-events:none; transition:border-color .2s; }
+.card:hover::after { border-color:var(--accent); }
+.card img, .card video { display:block; width:100%; height:auto; }
+.card img { opacity:0; transition:opacity .5s; }
+.card img.on { opacity:1; }
+.play { position:absolute; left:12px; bottom:12px; width:36px; height:36px; border-radius:50%;
+  display:grid; place-items:center; background:rgb(0 0 0 / .6); }
+.play .ico { width:14px; height:14px; fill:currentColor; margin-left:2px; }
+
+/* lightbox */
+.lb { margin:auto; border:0; padding:0; background:none; color:var(--fg);
+  max-width:100vw; max-height:100vh; overflow:visible; }
+.lb::backdrop { background:rgb(5 5 7 / .94); }
+.lb figure { display:flex; flex-direction:column; gap:12px; }
+.lb-media img, .lb-media video { display:block; max-width:min(90vw,1600px); max-height:84vh;
+  border-radius:6px; }
+/* size comes from works.js, so the sharp file can replace the thumbnail without a jump */
+.lb-media img { width:min(90vw, 1600px, calc(84vh * var(--w) / var(--h)), calc(var(--w) * 1px));
+  height:auto; aspect-ratio:var(--w) / var(--h); transition:filter .4s ease-out; }
+/* the preview is honest about being a preview: it sharpens the moment the original arrives */
+.lb-media { border-radius:6px; overflow:hidden; touch-action:pan-y pinch-zoom; }
+.lb-media img.soft { filter:blur(5px); }
+.lb figcaption { display:flex; justify-content:space-between; gap:16px; color:var(--muted); font-size:14px; }
+.lb-count { font-variant-numeric:tabular-nums; white-space:nowrap; }
+.lb-btn { position:fixed; top:50%; translate:0 -50%; width:52px; height:52px; border-radius:50%;
+  display:grid; place-items:center; background:rgb(20 20 24 / .8); border:1px solid var(--line);
+  transition:color .2s, border-color .2s; }
+.lb-btn:hover { border-color:var(--accent); color:var(--accent); }
+.lb-prev { left:16px; } .lb-next { right:16px; }
+.lb-close { top:16px; right:16px; translate:none; width:44px; height:44px; }
+
+/* home reels: one auto-scrolling row per category, directions alternate */
+.reels { padding-bottom:24px; }
+.reel { padding:40px 0; border-top:1px solid var(--line); }
+.reel-head { display:flex; margin-bottom:20px; }
+.reel-title { display:flex; align-items:baseline; gap:10px; font:800 clamp(36px,5vw,64px)/1 var(--display);
+  transition:color .2s; }
+.reel-title:hover { color:var(--accent); }
+.reel-viewport { overflow:hidden; }
+.reel-track, .reel-set { display:flex; gap:var(--gap); width:max-content; }
+.reel-item { flex:none; height:var(--reel-h); border-radius:8px; overflow:hidden; background:var(--panel); }
+.reel-item img, .reel-item video { width:100%; height:100%; object-fit:cover; display:block; }
+.reel-item img { opacity:0; transition:opacity .5s; }
+.reel-item img.on { opacity:1; }
+@keyframes marquee { to { transform:translateX(calc(-50% - var(--gap) / 2)); } }
+
+/* contacts */
+.foot { display:grid; grid-template-columns:1fr auto; align-items:center; gap:12px 40px;
+  padding-top:32px; padding-bottom:40px; border-top:1px solid var(--line); }
+.foot h2 { font:800 clamp(26px,2.6vw,34px)/1 var(--display); }
+.foot nav { display:flex; flex-wrap:wrap; gap:6px 28px; }
+.foot a { font:600 clamp(18px,1.6vw,22px)/1.2 var(--display); transition:color .2s; }
+.foot a:hover { color:var(--accent); }
+.mail { display:inline-flex; align-items:center; gap:12px; }
+.copy { min-width:100px; font-size:13px; color:var(--muted); border:1px solid var(--line); border-radius:6px;
+  padding:4px 10px; transition:color .2s, border-color .2s, background .2s; }
+.copy:hover { color:var(--fg); border-color:var(--muted); }
+.copy.done { color:#fff; background:#e0182b; border-color:#e0182b; }
+/* copied text lights up in the brand red; same for any selection on the page */
+::selection { background:var(--accent); color:#fff; }
+
+:root { --reel-h:220px; }
+@media (max-width:640px) {
+  :root { --top:56px; --gap:10px; --reel-h:150px; }
+  .foot { grid-template-columns:1fr; }
+  /* a phone screen is tall and narrow: no full-height void, the first reel peeks in below the strip */
+  .hero { min-height:auto; padding-top:calc(var(--top) + 56px); }
+  .brand { font-size:18px; }
+  .contacts-btn { padding:7px 12px; }
+  .lb-btn { width:40px; height:40px; }
+  .lb-prev { left:6px; } .lb-next { right:6px; }
+  /* categories become a swipeable strip instead of a 2-column grid with an orphan */
+  .cats { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:44%; overflow-x:auto;
+    scrollbar-width:none; scroll-snap-type:x mandatory; margin-inline:calc(-1 * var(--pad));
+    padding-inline:var(--pad); scroll-padding-inline:var(--pad); }
+  .cat { scroll-snap-align:start; }
+}
+
+/* Motion. Focal moment: a work grows out of its tile into the viewer and returns on close
+   (shared-element view transition, set up in JS). Entering a category, its cover becomes the first card. */
+:root[data-vt="nav"] .top { view-transition-name:top; } /* header stays put while views swap */
+.card img.now { transition:none; }
+.lifted { visibility:hidden; } /* the work is out in the viewer, its slot stays empty */
+:root[data-vt] .lb, :root[data-vt] .lb::backdrop { transition:none; } /* the root crossfade does the dimming */
+::view-transition-group(work) { animation-duration:.45s; animation-timing-function:cubic-bezier(.16,1,.3,1); }
+:root[data-vt="close"]::view-transition-group(work) { animation-duration:.3s; }
+::view-transition-image-pair(work) { overflow:hidden; border-radius:8px; }
+::view-transition-old(work), ::view-transition-new(work) { height:100%; object-fit:cover; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration:.25s; }
+
+@keyframes rise { from { opacity:0; transform:translateY(24px); } }
+@keyframes fade { from { opacity:0; } }
+/* the name rises out of its own line, like type set into a slot; the clip follows the offset */
+@keyframes slot { from { transform:translateY(1.1em); clip-path:inset(-.2em -.1em .9em -.1em); }
+  to { clip-path:inset(-.2em -.1em -.2em -.1em); } }
+.intro .skills, .intro .cats { animation:fade .6s ease-out both; }
+.intro .skills { animation-delay:.5s; }
+.intro .cats { animation-delay:.6s; }
+@media (prefers-reduced-motion:no-preference) {
+  .intro .name span { animation:slot .9s cubic-bezier(.16,1,.3,1) .1s both; }
+  .intro .name .ln2 { animation-delay:.22s; }
+
+  .lb, .lb::backdrop { opacity:0;
+    transition:opacity .25s, overlay .25s allow-discrete, display .25s allow-discrete; }
+  .lb[open], .lb[open]::backdrop { opacity:1; }
+  @starting-style { .lb[open], .lb[open]::backdrop { opacity:0; } }
+
+  .reel-track { animation:marquee var(--dur) linear infinite; }
+  .reel:nth-child(odd) .reel-track { animation-direction:reverse; } /* first row drifts right */
+  /* keyboard focus pauses a row (mouse never does); rows off screen stop looping */
+  .reel:has(:focus-visible) .reel-track, .reel.off .reel-track { animation-play-state:paused; }
+  /* rows rise in one by one while scrolling down (browsers without scroll timelines just show them) */
+  @supports (animation-timeline:view()) {
+    .reel { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 70%; }
+  }
+}
+/* no motion: rows become plain horizontal scrollers */
+@media (prefers-reduced-motion:reduce) {
+  .reel-viewport { overflow-x:auto; }
+  .reel-set[aria-hidden] { display:none; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">Alexander<b>Lysenko</b></a>
+  <div class="actions">
+    <button class="contacts-btn" type="button" data-en="Contacts">Контакты</button>
+    <div class="lang" role="group" aria-label="Язык / Language">
+      <button type="button" data-lang="ru">RU</button><button type="button" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="home">
+    <section class="hero wrap">
+      <h1 class="name"><span data-en="Lysenko">Лысенко</span><span class="ln2" data-en="Alexander">Александр</span></h1>
+      <p class="skills"><b data-en="Graphic designer.">Графический дизайнер.</b>
+        <span data-en="Animation and video editing, packaging and advertising, 3D graphics, UX/UI design.">Анимация и видеомонтаж, разработка упаковки и рекламных материалов, 3D&#8209;графика, UX/UI&#8209;дизайн.</span></p>
+      <nav class="cats"></nav>
+    </section>
+    <div class="reels"></div>
+  </div>
+
+  <section class="gallery wrap" hidden>
+    <nav class="gnav">
+      <a class="back" href="#"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span data-en="Back">Назад</span></a>
+      <span class="gtabs"></span>
+    </nav>
+    <div class="grid"></div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <h2 data-en="Contacts">Контакты</h2>
+  <nav>
+    <span class="mail"><a href="mailto:creeperboloid@gmail.com">creeperboloid@gmail.com</a>
+      <button class="copy" type="button" aria-live="polite" data-en="Copy">Копировать</button></span>
+    <a href="https://t.me/Kotoezhk" target="_blank" rel="noopener">Telegram @Kotoezhk</a>
+  </nav>
+</footer>
+
+<dialog class="lb">
+  <button class="lb-btn lb-close" type="button" aria-label="Закрыть" data-en-aria="Close"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Предыдущая работа" data-en-aria="Previous work"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button class="lb-btn lb-next" type="button" aria-label="Следующая работа" data-en-aria="Next work"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  <figure><div class="lb-media"></div><figcaption><span class="lb-title"></span><span class="lb-count"></span></figcaption></figure>
+</dialog>
+
+<!-- works.js is generated by build.py from the works/ folders -->
+<script src="works.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+const CATS = window.WORKS || [];
+const home = $('.home'), gallery = $('.gallery'), grid = $('.grid');
+const REEL_MAX = 12; // ponytail: home reels show the first 12 works of each category; the rest are on its page
+const href = c => '#' + encodeURIComponent(c.id);
+let lang = 'ru', cat = null, cards = [];
+
+function renderHome() {
+  $('.cats').innerHTML = CATS.map(c => {
+    const it = c.items[0];
+    const cover = it.video ? `<video src="${it.src}#t=0.1" muted playsinline preload="metadata"></video>`
+                           : `<img src="${it.thumb}" alt="">`;
+    return `<a class="cat" href="${href(c)}"><span class="cat-thumb">${cover}</span>
+      <span class="cat-label">${esc(c[lang])}<span class="n">${c.items.length}</span></span></a>`;
+  }).join('');
+
+  // each reel holds its works twice; the track slides by one copy, so the loop is seamless
+  $('.reels').innerHTML = CATS.map((c, ci) => {
+    const items = c.items.slice(0, REEL_MAX);
+    const span = items.reduce((s, it) => s + (it.w ? it.w / it.h : 16 / 9), 0);
+    const set = dup => `<div class="reel-set"${dup ? ' aria-hidden="true"' : ''}>${items.map((it, i) =>
+      `<button type="button" class="reel-item" data-c="${ci}" data-i="${i}" style="aspect-ratio:${it.w ? it.w + '/' + it.h : '16/9'}"
+        ${dup ? 'tabindex="-1"' : `aria-label="${esc(it.title)}"`}>${it.video
+        ? `<video src="${it.src}#t=0.1" muted playsinline preload="metadata"></video>`
+        : `<img src="${it.thumb}" alt="" loading="lazy" decoding="async" onload="this.classList.add('on')">`}</button>`).join('')}</div>`;
+    return `<section class="reel">
+      <div class="reel-head wrap"><a class="reel-title" href="${href(c)}">${esc(c[lang])}<span class="n">${c.items.length}</span></a></div>
+      <div class="reel-viewport"><div class="reel-track" style="--dur:${(span * 6).toFixed(1)}s">${set(false)}${set(true)}</div></div>
+    </section>`;
+  }).join('');
+  reelsOnScreen.disconnect();
+  document.querySelectorAll('.reel').forEach(r => reelsOnScreen.observe(r));
+}
+const reelsOnScreen = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)));
+$('.reels').addEventListener('click', e => {
+  const b = e.target.closest('.reel-item');
+  if (!b) return;
+  const c = b.dataset.c;
+  // on close, fly back to whichever copy of that work is on screen now (the row kept moving)
+  openLb(CATS[c].items, +b.dataset.i, j => [...document.querySelectorAll(`.reel-item[data-c="${c}"][data-i="${j}"]`)].find(onScreen));
+});
+
+function renderTabs() {
+  $('.gtabs').innerHTML = CATS.map(c => `<a class="gtab" href="${href(c)}"${c === cat ? ' aria-current="page"' : ''}>
+    ${esc(c[lang])}<span class="n">${c.items.length}</span></a>`).join('');
+}
+
+function showCat() {
+  cards = cat.items.map((it, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'card';
+    b.setAttribute('aria-label', it.title);
+    b.dataset.ratio = it.w ? it.h / it.w : 9 / 16; // ponytail: videos have no size in works.js, assume 16:9
+    b.innerHTML = it.video
+      ? `<video src="${it.src}#t=0.1" muted loop playsinline preload="metadata"></video><span class="play" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12z"/></svg></span>`
+      : `<img src="${it.thumb}" width="${it.w}" height="${it.h}" alt="" loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async" onload="this.classList.add('on')">`;
+    const v = b.querySelector('video');
+    if (v) { b.onmouseenter = () => v.play().catch(() => {}); b.onmouseleave = () => v.pause(); }
+    b.onclick = () => openLb(cat.items, i, j => cards[j]);
+    return b;
+  });
+  grid.dataset.n = '';
+  layout();
+}
+
+// masonry: drop each card into the currently shortest column (sizes are known from works.js)
+function layout() {
+  if (!cards.length) return;
+  const n = Math.min(4, Math.max(2, Math.floor((grid.clientWidth + 16) / 276)));
+  if (+grid.dataset.n === n) return;
+  grid.dataset.n = n;
+  const cols = Array.from({ length: n }, () => document.createElement('div'));
+  const h = Array(n).fill(0);
+  for (const c of cards) {
+    const i = h.indexOf(Math.min(...h));
+    cols[i].append(c);
+    h[i] += +c.dataset.ratio + 0.06;
+  }
+  grid.replaceChildren(...cols);
+}
+
+// Run a DOM update as a view transition. `from` carries the shared name in the old state,
+// `to()` takes it in the new one. Reduced motion keeps only the crossfade, no flying tiles.
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const onScreen = el => {
+  const r = el?.getBoundingClientRect();
+  return r && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth ? el : null;
+};
+function transition(kind, update, from, to) {
+  if (!document.startViewTransition) return update();
+  const named = [], root = document.documentElement;
+  const name = el => { if (el && !reduce.matches) { el.style.viewTransitionName = 'work'; named.push(el); } };
+  name(from);
+  root.dataset.vt = kind;
+  const vt = document.startViewTransition(async () => {
+    if (from) from.style.viewTransitionName = '';
+    await update();
+    if (from) name(to?.());
+  });
+  vt.finished.catch(() => {}).then(() => {
+    named.forEach(el => el.style.viewTransitionName = '');
+    if (root.dataset.vt === kind) delete root.dataset.vt;
+  });
+}
+const settle = img => img ? Promise.race([img.decode().catch(() => {}), new Promise(r => setTimeout(r, 300))]) : null;
+
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  cat = CATS.find(c => c.id === id) || null;
+  if (lb.open) { land(); lb.close(); }
+  home.hidden = !!cat;
+  gallery.hidden = !cat;
+  renderTabs();
+  if (cat) showCat(); else { cards = []; grid.replaceChildren(); }
+  scrollTo(0, 0);
+}
+
+// RU / EN
+const i18n = [...document.querySelectorAll('[data-en]')];
+i18n.forEach(el => el.dataset.ru = el.textContent);
+const i18nAria = [...document.querySelectorAll('[data-en-aria]')];
+i18nAria.forEach(el => el.dataset.ruAria = el.getAttribute('aria-label'));
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  i18n.forEach(el => el.textContent = el.dataset[l]);
+  i18nAria.forEach(el => el.setAttribute('aria-label', l === 'en' ? el.dataset.enAria : el.dataset.ruAria));
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  renderHome();
+  renderTabs();
+}
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {
+  setLang(b.dataset.lang);
+  try { localStorage.setItem('lang', b.dataset.lang); } catch {}
+});
+
+// lightbox, prev/next within one category
+const lb = $('.lb'), lbMedia = $('.lb-media');
+let group = [], idx = 0, sourceOf = () => null;
+// Shows the thumbnail the tile already painted, then swaps in the full file once it is decoded.
+// `soften`: a work arriving by prev/next starts blurred if its original is not there yet and sharpens
+// when it lands. Never on open: that work was just on screen sharp, blurring it mid-flight reads as a fault.
+async function showLb(soften) {
+  const it = group[idx];
+  let el;
+  if (it.video) {
+    el = Object.assign(document.createElement('video'), { src: it.src, controls: true, autoplay: true, loop: true, playsInline: true });
+  } else {
+    el = new Image();
+    el.alt = it.title;
+    el.style.cssText = `--w:${it.w};--h:${it.h}`;
+    el.src = it.thumb;
+    const full = new Image();
+    full.src = it.src;
+    const loaded = full.decode().then(() => true, () => false);
+    // a cached original wins this short race, so it never flashes soft
+    if (soften && !(await Promise.race([loaded, new Promise(r => setTimeout(r, 60))]))) el.classList.add('soft');
+    loaded.then(ok => { if (ok) el.src = it.src; el.classList.remove('soft'); });
+    await settle(el);
+  }
+  if (group[idx] !== it) return null; // moved on while decoding
+  lbMedia.replaceChildren(el);
+  $('.lb-title').textContent = it.title;
+  $('.lb-count').textContent = `${idx + 1} / ${group.length}`;
+  const next = group[(idx + 1) % group.length];
+  if (!next.video) new Image().src = next.thumb; // warm the cache for the next click
+  return el;
+}
+// the image inside a tile flies, not the tile: the tile's focus ring stays in the page and fades with it
+const media = el => el?.querySelector('img, video');
+let lifted = null;
+const land = () => { lifted?.classList.remove('lifted'); lifted = null; };
+function openLb(items, i, source) {
+  group = items; idx = i; sourceOf = source;
+  const tile = items[i].video ? null : onScreen(source(i));
+  transition('open', async () => {
+    await showLb(false);
+    lb.showModal();
+    lifted = tile;
+    tile?.classList.add('lifted');
+  }, media(tile), () => lbMedia.querySelector('img'));
+}
+function closeLb() {
+  if (!lb.open) return;
+  // land() first: the dialog hands focus back to the tile on close, and a hidden tile can't take it
+  transition('close', () => { lbMedia.replaceChildren(); land(); lb.close(); },
+    lbMedia.querySelector('img'), () => media(onScreen(sourceOf(idx))));
+}
+async function step(d) {
+  idx = (idx + d + group.length) % group.length;
+  const el = await showLb(true);
+  // the next work slides in from the side you are moving towards
+  el?.animate([{ opacity: 0, transform: `translateX(${reduce.matches ? 0 : d * 40}px)` }, { opacity: 1, transform: 'none' }],
+    { duration: 280, easing: 'cubic-bezier(.16,1,.3,1)' });
+}
+$('.lb-prev').onclick = () => step(-1);
+$('.lb-next').onclick = () => step(1);
+$('.lb-close').onclick = closeLb;
+lb.addEventListener('cancel', e => { e.preventDefault(); closeLb(); }); // Esc
+
+// touch: the work follows the finger; let go past 60px and the neighbour slides in
+let drag = null;
+lbMedia.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' || !lbMedia.firstElementChild) return;
+  drag = { x: e.clientX, dx: 0, el: lbMedia.firstElementChild };
+  lbMedia.setPointerCapture(e.pointerId);
+});
+lbMedia.addEventListener('pointermove', e => {
+  if (!drag) return;
+  drag.dx = e.clientX - drag.x;
+  drag.el.style.transform = `translateX(${drag.dx}px)`;
+});
+const endDrag = () => {
+  if (!drag) return;
+  const { el, dx } = drag;
+  drag = null;
+  el.style.transform = '';
+  if (Math.abs(dx) > 60) step(dx < 0 ? 1 : -1);
+  else if (dx) el.animate([{ transform: `translateX(${dx}px)` }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.16,1,.3,1)' });
+};
+lbMedia.addEventListener('pointerup', endDrag);
+lbMedia.addEventListener('pointercancel', endDrag);
+lb.addEventListener('close', () => { lbMedia.replaceChildren(); land(); });
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+addEventListener('keydown', e => {
+  if (!lb.open) return;
+  if (e.key === 'ArrowRight') step(1);
+  if (e.key === 'ArrowLeft') step(-1);
+});
+
+$('.contacts-btn').onclick = () => $('.foot').scrollIntoView({ behavior: 'smooth' });
+
+// mailto does nothing on machines without a mail app, so the address is one tap from the clipboard;
+// it gets selected (red) as it is copied, so you see exactly what went in
+const copyBtn = $('.copy'), mail = $('.mail a');
+copyBtn.onclick = async () => {
+  let ok = true;
+  try { await navigator.clipboard.writeText(mail.textContent); } catch { ok = false; }
+  getSelection().selectAllChildren(mail);
+  // if the clipboard is blocked, the address is still selected and ready to copy by hand
+  copyBtn.textContent = ok ? (lang === 'ru' ? 'Скопировано' : 'Copied') : (lang === 'ru' ? 'Адрес выделен' : 'Selected');
+  copyBtn.classList.toggle('done', ok);
+  clearTimeout(copyBtn.timer);
+  copyBtn.timer = setTimeout(() => {
+    copyBtn.textContent = copyBtn.dataset[lang];
+    copyBtn.classList.remove('done');
+    if (ok) getSelection().removeAllRanges();
+  }, 2000);
+};
+
+let saved = null;
+try { saved = localStorage.getItem('lang'); } catch {}
+setLang(saved || (navigator.language.startsWith('ru') ? 'ru' : 'en'));
+route();
+// home -> category: the cover becomes the first card; back home it returns to the cover
+addEventListener('hashchange', () => {
+  const prev = cat, id = decodeURIComponent(location.hash.slice(1)), next = CATS.find(c => c.id === id);
+  const coverOf = c => $(`.cat[href="${href(c)}"] .cat-thumb`);
+  const from = !prev && next ? coverOf(next) : prev && !next ? cards[0] : null;
+  transition('nav', async () => {
+    route();
+    const img = cards[0]?.querySelector('img');
+    await settle(img);
+    img?.classList.add('on', 'now'); // the morph lands on a painted card, not a fading one
+  },
+    media(onScreen(from)), () => media(onScreen(next ? cards[0] : coverOf(prev))));
+});
+addEventListener('resize', layout);
+setTimeout(() => document.documentElement.classList.remove('intro'), 1600);
+</script>
+</body>
+</html>

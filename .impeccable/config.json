@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-30T13:47:01.688Z",
+        "reason": "user requested: asked in chat for category rows scrolling as a running line, alternating directions; pauses on hover, static under reduced motion"
+      }
+    ]
+  }
+}
