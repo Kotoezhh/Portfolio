@@ -7,18 +7,19 @@
 <meta name="description" content="Портфолио графического дизайнера Александра Лысенко: брендинг, 3D, соцсети, упаковка, превью.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500&family=Fira+Sans+Extra+Condensed:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500&family=Fira+Sans+Extra+Condensed:wght@600&family=Dela+Gothic+One&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg:#09090b; --panel:#141418; --line:#26262e;
   --fg:#f2f2f5; --muted:#8b8b96; --accent:#ff2a3c;
   --body:'Fira Sans',system-ui,sans-serif;
-  /* condensed poster face with Cyrillic, so RU and EN headlines match */
-  --display:'Fira Sans Extra Condensed','Arial Narrow',sans-serif;
+  /* poster face with Cyrillic, one weight only: always 400, never synthesized bold */
+  --display:'Dela Gothic One','Arial Black',sans-serif;
+  --cond:'Fira Sans Extra Condensed','Arial Narrow',sans-serif;
   --pad:clamp(16px,3vw,32px); --top:60px; --gap:16px;
 }
 * { box-sizing:border-box; margin:0; padding:0; }
-html { color-scheme:dark; scrollbar-color:#34343d var(--bg); }
+html { font-synthesis:none; color-scheme:dark; scrollbar-color:#34343d var(--bg); }
 body { background:var(--bg); color:var(--fg); font:400 16px/1.55 var(--body);
   -webkit-font-smoothing:antialiased; }
 /* backdrop: a designer's cutting mat. 40px cells, a heavier line every 80px with a register cross
@@ -42,7 +43,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .top { position:fixed; inset:0 0 auto; z-index:50; height:var(--top); display:flex;
   align-items:center; justify-content:space-between; gap:12px; padding-inline:var(--pad);
   background:rgb(9 9 11 / .82); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
-.brand { font:800 22px/1 var(--display); text-transform:uppercase; letter-spacing:.02em; }
+.brand { font:400 20px/1 var(--display); text-transform:uppercase; letter-spacing:.02em; }
 .brand b { color:var(--accent); font-weight:inherit; }
 .actions { display:flex; align-items:center; gap:10px; }
 /* a shade darker than --accent so white text keeps 4.5:1 */
@@ -58,7 +59,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .hero { min-height:100svh; display:flex; flex-direction:column; justify-content:center;
   padding-top:calc(var(--top) + 48px); padding-bottom:40px; }
 /* capped by height too, so the category strip stays in the first screen */
-.name { font:800 clamp(56px,min(19vw,20vh),216px)/.86 var(--display); text-transform:uppercase;
+.name { font:400 clamp(36px,min(10vw,15vh),150px)/.95 var(--display); text-transform:uppercase;
   letter-spacing:-.01em; margin-bottom:28px; }
 .name span { display:block; }
 .name .ln2 { color:var(--accent); }
@@ -74,7 +75,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .cat:hover .cat-thumb { border-color:var(--accent); }
 .cat:hover .cat-thumb > * { transform:scale(1.04); }
 .cat-label { display:flex; align-items:baseline; gap:8px;
-  font:600 clamp(20px,1.8vw,26px)/1.1 var(--display); }
+  font:600 clamp(20px,1.8vw,26px)/1.1 var(--cond); }
 .n { color:var(--muted); font:400 14px var(--body); font-variant-numeric:tabular-nums; }
 
 /* gallery */
@@ -91,7 +92,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .back:hover { color:var(--fg); }
 .gtabs { display:contents; }
 .gtab { white-space:nowrap; display:flex; align-items:baseline; gap:6px; padding:4px 12px 8px;
-  font:600 clamp(20px,2vw,28px)/1.1 var(--display); color:var(--muted); transition:color .2s; }
+  font:600 clamp(20px,2vw,28px)/1.1 var(--cond); color:var(--muted); transition:color .2s; }
 .gtab:hover, .gtab[aria-current] { color:var(--fg); }
 .gtab[aria-current] { box-shadow:inset 0 -2px var(--accent); }
 
@@ -136,7 +137,7 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 .reels { padding-bottom:24px; }
 .reel { padding:40px 0; border-top:1px solid var(--line); }
 .reel-head { display:flex; margin-bottom:20px; }
-.reel-title { display:flex; align-items:baseline; gap:10px; font:800 clamp(36px,5vw,64px)/1 var(--display);
+.reel-title { display:flex; align-items:baseline; gap:10px; font:400 clamp(28px,4vw,52px)/1 var(--display);
   transition:color .2s; }
 .reel-title:hover { color:var(--accent); }
 .reel-viewport { overflow:hidden; }
@@ -150,9 +151,9 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
 /* contacts */
 .foot { display:grid; grid-template-columns:1fr auto; align-items:center; gap:12px 40px;
   padding-top:32px; padding-bottom:40px; border-top:1px solid var(--line); }
-.foot h2 { font:800 clamp(26px,2.6vw,34px)/1 var(--display); }
+.foot h2 { font:400 clamp(22px,2.2vw,28px)/1 var(--display); }
 .foot nav { display:flex; flex-wrap:wrap; gap:6px 28px; }
-.foot a { font:600 clamp(18px,1.6vw,22px)/1.2 var(--display); transition:color .2s; }
+.foot a { font:600 clamp(18px,1.6vw,22px)/1.2 var(--cond); transition:color .2s; }
 .foot a:hover { color:var(--accent); }
 .mail { display:inline-flex; align-items:center; gap:12px; }
 .copy { min-width:100px; font-size:13px; color:var(--muted); border:1px solid var(--line); border-radius:6px;
@@ -168,7 +169,8 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   .foot { grid-template-columns:1fr; }
   /* a phone screen is tall and narrow: no full-height void, the first reel peeks in below the strip */
   .hero { min-height:auto; padding-top:calc(var(--top) + 56px); }
-  .brand { font-size:18px; }
+  .brand { font-size:14px; line-height:.95; }
+  .brand b { display:block; } /* stacked, the wide face doesn't fit one line beside the buttons */
   .contacts-btn { padding:7px 12px; }
   .lb-btn { width:40px; height:40px; }
   .lb-prev { left:6px; } .lb-next { right:6px; }
