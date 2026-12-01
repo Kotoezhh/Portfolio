@@ -213,6 +213,9 @@ button { font:inherit; color:inherit; background:none; border:0; cursor:pointer;
   .reel:nth-child(odd) .reel-track { animation-direction:reverse; } /* first row drifts right */
   /* keyboard focus pauses a row (mouse never does); rows off screen stop looping */
   .reel:has(:focus-visible) .reel-track, .reel.off .reel-track { animation-play-state:paused; }
+  /* a finger or mouse on the row holds it; horizontal swipes go to the row, vertical ones scroll the page */
+  .reel-track.held { animation-play-state:paused; }
+  .reel-viewport { touch-action:pan-y; -webkit-user-select:none; user-select:none; }
   /* rows rise in one by one while scrolling down (browsers without scroll timelines just show them) */
   @supports (animation-timeline:view()) {
     .reel { animation:rise linear both; animation-timeline:view(); animation-range:entry 0% entry 70%; }
@@ -279,7 +282,14 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
 const CATS = window.WORKS || [];
 const home = $('.home'), gallery = $('.gallery'), grid = $('.grid');
-const REEL_MAX = 12; // ponytail: home reels show the first 12 works of each category; the rest are on its page
+const REEL_MAX = 12;
+const shuffled = a => {
+  a = [...a];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+};
+// home reels: a random 12 of each category in random order, new each visit; the category page keeps file order
+const REELS = CATS.map(c => shuffled(c.items).slice(0, REEL_MAX));
 const href = c => '#' + encodeURIComponent(c.id);
 let lang = 'ru', cat = null, cards = [];
 
@@ -294,7 +304,7 @@ function renderHome() {
 
   // each reel holds its works twice; the track slides by one copy, so the loop is seamless
   $('.reels').innerHTML = CATS.map((c, ci) => {
-    const items = c.items.slice(0, REEL_MAX);
+    const items = REELS[ci];
     const span = items.reduce((s, it) => s + (it.w ? it.w / it.h : 16 / 9), 0);
     const set = dup => `<div class="reel-set"${dup ? ' aria-hidden="true"' : ''}>${items.map((it, i) =>
       `<button type="button" class="reel-item" data-c="${ci}" data-i="${i}" style="aspect-ratio:${it.w ? it.w + '/' + it.h : '16/9'}"
@@ -312,11 +322,61 @@ function renderHome() {
 const reelsOnScreen = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('off', !e.isIntersecting)));
 $('.reels').addEventListener('click', e => {
   const b = e.target.closest('.reel-item');
-  if (!b) return;
+  if (!b || swiped) return;
   const c = b.dataset.c;
   // on close, fly back to whichever copy of that work is on screen now (the row kept moving)
-  openLb(CATS[c].items, +b.dataset.i, j => [...document.querySelectorAll(`.reel-item[data-c="${c}"][data-i="${j}"]`)].find(onScreen));
+  openLb(REELS[c], +b.dataset.i, j => [...document.querySelectorAll(`.reel-item[data-c="${c}"][data-i="${j}"]`)].find(onScreen));
 });
+
+// a finger or mouse drag scrubs the row's own marquee timeline; on release it coasts, then the drift carries on
+let grab = null, swiped = false, glide = 0;
+const scrub = (d, px) => d.anim.currentTime = ((d.anim.currentTime + px * d.k) % d.dur + d.dur) % d.dur;
+$('.reels').addEventListener('dragstart', e => e.preventDefault()); // a mouse drag moves the row, not the picture
+$('.reels').addEventListener('pointerdown', e => {
+  const held = document.querySelector('.reel-track.held');
+  swiped = !!held; // a tap that stops a coasting row only stops it, it doesn't open the work
+  cancelAnimationFrame(glide);
+  held?.classList.remove('held');
+  if (e.button !== 0) return;
+  const track = e.target.closest('.reel-track');
+  const anim = track?.getAnimations().find(a => a.animationName === 'marquee');
+  if (!anim) return; // reduced motion: rows are plain native scrollers
+  const dur = anim.effect.getComputedTiming().duration;
+  const loop = track.firstElementChild.offsetWidth + parseFloat(getComputedStyle(track).columnGap);
+  const dir = getComputedStyle(track).animationDirection === 'reverse' ? 1 : -1;
+  grab = { track, anim, dur, k: dur / loop * dir, x0: e.clientX, y0: e.clientY, x: e.clientX, t: e.timeStamp, v: 0 };
+});
+$('.reels').addEventListener('pointermove', e => {
+  if (!grab) return;
+  if (!grab.on) {
+    const dx = Math.abs(e.clientX - grab.x0), dy = Math.abs(e.clientY - grab.y0);
+    if (dx < 8 && dy < 8) return;
+    if (dy > dx) { grab = null; return; } // a vertical move is the page scroll
+    grab.on = swiped = true;
+    grab.track.classList.add('held');
+    grab.track.setPointerCapture(e.pointerId);
+  }
+  const dx = e.clientX - grab.x;
+  scrub(grab, dx);
+  grab.v = dx / Math.max(e.timeStamp - grab.t, 1);
+  grab.x = e.clientX; grab.t = e.timeStamp;
+});
+const letGo = e => {
+  const d = grab;
+  grab = null;
+  if (!d?.on) return;
+  // px per ms, capped; a finger that stopped before lifting doesn't fling
+  let v = e.timeStamp - d.t < 80 ? Math.max(-4, Math.min(4, d.v)) : 0, last = performance.now();
+  const coast = now => {
+    if (Math.abs(v) < .03) return d.track.classList.remove('held');
+    const dt = now - last; last = now;
+    scrub(d, v * dt); v *= .996 ** dt; // friction per ms, same feel at any frame rate
+    glide = requestAnimationFrame(coast);
+  };
+  coast(last);
+};
+$('.reels').addEventListener('pointerup', letGo);
+$('.reels').addEventListener('pointercancel', letGo);
 
 function renderTabs() {
   $('.gtabs').innerHTML = CATS.map(c => `<a class="gtab" href="${href(c)}"${c === cat ? ' aria-current="page"' : ''}>
